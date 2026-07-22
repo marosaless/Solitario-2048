@@ -1,14 +1,16 @@
 class Solitaire2048Game{
     constructor(maxRows= 8){
         this.maxRows = maxRows;
-        this.column=[[], [], [], []];
+        this.maxDiscards = 2;
+        this.columns=[[], [], [], []];
         this.reset();
     }
 
     reset(){
         this.score=0;
+        this.discardsUsed=0;
         this.gameOver=false;
-        this.column=[[], [], [], []];
+        this.columns=[[], [], [], []];
         this.currentCard = this.generateRandomCard();
     }
 
@@ -18,10 +20,21 @@ class Solitaire2048Game{
         return values[randomIndex];
     }
 
-    playTurn(columnIndex){
+    // Descartar la carta actual
+    discardCard() {
+        if (this.discardsUsed >= this.maxDiscards || this.gameOver) {
+            return false;
+        }
+        this.discardsUsed++;
+        this.currentCard = this.generateRandomCard();
+        this.checkGameOver();
+        return true;
+    }
+
+    async playTurn(columnIndex, onStepRender){
         if (this.gameOver) return false;
 
-        const column = this.column[columnIndex];
+        const column = this.columns[columnIndex];
 
         if (column.length >= this.maxRows) {
             return false; // Column is full
@@ -29,24 +42,21 @@ class Solitaire2048Game{
         //insertar carta
         column.push(this.currentCard);
 
-        //fusionar cartas
-        this.resolveMerges(columnIndex);
+        this.currentCard = this.generateRandomCard();
 
-        //comprobar si se ha alcanzado 2048
-        this.check2048Clear(columnIndex);
+        if (onStepRender) await onStepRender();
+        
+        await this.resolveMerges(columnIndex, onStepRender);
 
-        //comprobar si se han llenado las columnas
+        await this.check2048Clear(columnIndex, onStepRender);
+
         this.checkGameOver();
 
-        //siguiente carta
-        if(!this.gameOver){
-            this.currentCard = this.generateRandomCard();
-        }
         return true;
     }
 
-    resolveMerges(columnIndex){
-        const col = this.column[columnIndex];
+    async resolveMerges(columnIndex, onStepRender){
+        const col = this.columns[columnIndex];
 
         if (col.length < 2) return;
 
@@ -56,26 +66,32 @@ class Solitaire2048Game{
 
         // Si la carta superior tiene el mismo valor que la de abajo
         if (topValue === underValue) {
+
+            await new Promise(res => setTimeout(res, 250));
             col.pop(); // Quitamos la superior
             const newValue = topValue * 2;
             col[col.length - 1] = newValue; // Fusionamos
             this.score += newValue;
 
+            if(onStepRender) await onStepRender();
+
             // RECURSIÓN: Se vuelve a evaluar por si desencadena otra fusión abajo
-            this.resolveMerges(columnIndex);
+            await this.resolveMerges(columnIndex, onStepRender);
         }
     }
 
-    check2048Clear(columnIndex) {
-    const col = this.column[columnIndex];
+    async check2048Clear(columnIndex, onStepRender) {
+    const col = this.columns[columnIndex];
         if (col.length > 0 && col[col.length - 1] === 2048) {
-            this.column[columnIndex] = []; // Limpia la columna completa
+            await new Promise(res => setTimeout(res, 250));
+            this.columns[columnIndex] = []; // Limpia la columna completa
             this.score += 2048;
+            if(onStepRender) await onStepRender();
         }
     }
 
     checkGameOver(){
-        const isFull = this.column.every(col => col.length >= this.maxRows);
+        const isFull = this.columns.every(col => col.length >= this.maxRows);
         if (isFull) {
             this.gameOver = true;
         }

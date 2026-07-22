@@ -87,35 +87,85 @@ body {
     background: #bbada0;
     padding: 12px;
     border-radius: 8px;
-    min-height: 450px;
+    min-height: 420px;
+    width: 100%;
+    justify-content: center;
 }
 
 .column{
     background: rgba(238, 228, 218, 0.35);
     border-radius: 6px;
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
     padding: 5px 0;
     gap: 5px;
-    cursor: pointer;
-    min-height: 420px;
+    min-height: 400px;
+    transition: background 0.2s;
 }
 
-.column:hover{
+.column.drag-over{
     background: rgba(238, 228, 218, 0.6);
+    border: 2px dashed #8f7a66;
 }
 
-.card{
-    width: var(--card-width);
+.column .card {
+  pointer-events: none;
+}
+
+.column *{
+    pointer-events: none;
+}
+
+.bottom-section {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  padding: 10px;
+  background: #e2d7cc;
+  border-radius: 8px;
+}
+
+.deck-container, .discard-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+  color: #776e65;
+}
+
+/* Estilos de las Cartas (Assets) */
+.card, .discard-slot {
+  width: var(--card-width);
   height: var(--card-height);
   border-radius: 6px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-  font-size: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 0; /* Oculta texto si las imágenes ya traen el número */
+  cursor: grab;
+  transition: transform 0.15s ease-in-out;
 }
 
+.card:active {
+  cursor: grabbing;
+}
+
+.card.dragging {
+  opacity: 0.5;
+}
+
+#next-card{
+    font-size: 0;
+    transition: all 0.2s ease-in-out;
+}
+/* Mapeo de Assets */
 .card-2    { background-image: url('../Assets/cartas/carta1.png'); }
 .card-4    { background-image: url('../Assets/cartas/carta2.png'); }
 .card-8    { background-image: url('../Assets/cartas/carta3.png'); }
@@ -127,3 +177,8 @@ body {
 .card-512  { background-image: url('../Assets/cartas/carta9.png'); }
 .card-1024 { background-image: url('../Assets/cartas/carta10.png'); }
 .card-2048 { background-image: url('../Assets/cartas/carta11.png'); }
+
+/* Mapeo de Descarte */
+.card-discard-0 { background-image: url('../Assets/cartas/cartaDescarte0.png'); }
+.card-discard-1 { background-image: url('../Assets/cartas/cartaDescarte1.png'); }
+.card-discard-2 { background-image: url('../Assets/cartas/cartaDescarte1.png'); opacity: 0.5; cursor: not-allowed; }
