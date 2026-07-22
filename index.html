@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Solitario 2048</title>
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body>
+        <header class="game-header"> 
+            <h1>Solitario 2048</h1>
+            <div class="score-container">
+                Puntos: <span id="score">0</span>
+            </div>
+            <button id="restart-btn" class="btn">Reiniciar</button>
+        </header>
+
+        <main class="game-container">
+            <section class="deck-section">
+                <p>Siguiente carta:</p>
+                <div id="next-card" class="card card-2">2</div>   
+            </section>
+
+            <section class="board" id="board">
+                <div class="column" data-col="0"></div>
+                <div class="column" data-col="1"></div>
+                <div class="column" data-col="2"></div>
+                <div class="column" data-col="3"></div>
+            </section>
+        </main>
+
+        <script src="js/game.js"></script>
+        <script src="js/main.js"></script>
+    </body>
+</html>
