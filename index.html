@@ -7,19 +7,14 @@
         <link rel="stylesheet" href="css/styles.css">
     </head>
     <body>
-        <header class="game-header"> 
-            <h1>Solitario 2048</h1>
-            <div class="score-container">
-                Puntos: <span id="score">0</span>
-            </div>
-            <button id="restart-btn" class="btn">Reiniciar</button>
-        </header>
-
-        <main class="game-container">
-            <section class="deck-section">
-                <p>Siguiente carta:</p>
-                <div id="next-card" class="card card-2">2</div>   
-            </section>
+        <div class="game-container">
+            <header class="game-header"> 
+                <h1>Solitario 2048</h1>
+                <div class="score-container">
+                    Puntos: <span id="score">0</span>
+                </div>
+                <button id="restart-btn" class="btn">Reiniciar</button>
+            </header>
 
             <section class="board" id="board">
                 <div class="column" data-col="0"></div>
@@ -27,7 +22,27 @@
                 <div class="column" data-col="2"></div>
                 <div class="column" data-col="3"></div>
             </section>
-        </main>
+            
+            <section class="bottom-section">
+                
+            <section class="deck-section">
+                <p>Siguiente carta:</p>
+                <div id="next-card" class="card card-2">2</div>   
+            </section>
+                <div class="deck-container">
+                    <p>Siguiente:</p>
+                    <div id="next-card" class="card card-2" draggable="true">2</div>
+                </div>
+
+                <div class="discard-container">
+                    <p>Descarte:</p>
+                    <div id="discard-slot" class="discard-slot card-discard-0">
+                        <span id="discard-count">0/2</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
 
         <script src="js/game.js"></script>
         <script src="js/main.js"></script>
